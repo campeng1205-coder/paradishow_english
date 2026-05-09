@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お子さまの「はじめての英語」、誰に任せますか？ | Bill's English</title>
+<meta name="description" content="YouTube登録者24万人のビルが直接教える、親子・キッズ向けオンライン英会話。月額定額制で送迎不要。まずはLINEで無料相談。">
+<meta property="og:title" content="お子さまの「はじめての英語」、誰に任せますか？">
+<meta property="og:description" content="YouTube登録者24万人のビルが直接教える、親子・キッズ向けオンライン英会話。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="pictures/bill.jpg">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #1971C2;
+  --primary-dark: #145DA0;
+  --primary-light: #E3F2FD;
+  --accent: #FF6D00;
+  --accent-glow: rgba(255, 109, 0, 0.35);
+  --bg: #FAFCFF;
+  --bg-alt: #F0F4FA;
+  --white: #FFFFFF;
+  --text: #1A1A2E;
+  --text-muted: #5A6B7D;
+  --border: rgba(30, 136, 229, 0.10);
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.10);
+  --shadow-accent: 0 4px 24px var(--accent-glow);
+  --radius: 16px;
+  --radius-sm: 8px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans JP', 'Inter', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scroll Progress Bar ── */
+.scroll-indicator {
+  position: fixed; top: 0; left: 0;
+  height: 3px; background: linear-gradient(90deg, var(--primary), var(--accent));
+  z-index: 200; width: 0%; transition: width 0.1s;
+}
+
+/* ── Navigation ── */
+#mainNav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 32px;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+#mainNav.scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+}
+.nav-logo {
+  font-size: 1.2rem; font-weight: 700; text-decoration: none; color: var(--white);
+  transition: color 0.3s; letter-spacing: -0.02em;
+}
+.nav-logo span { color: var(--accent); }
+#mainNav.scrolled .nav-logo { color: var(--text); }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: rgba(255,255,255,0.8); font-size: 0.85rem; font-weight: 500;
+  transition: color 0.3s;
+}
+#mainNav.scrolled .nav-links a { color: var(--text-muted); }
+.nav-links a:hover { color: var(--accent); }
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 24px; border-radius: 50px;
+  background: var(--accent); color: #fff;
+  font-size: 0.85rem; font-weight: 700; text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.nav-cta:hover { transform: translateY(-2px); box-shadow: var(--shadow-accent); }
+.nav-cta:focus-visible, .nav-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 768px) {
+  #mainNav { padding: 12px 16px; }
+  .nav-links { display: none; }
+  .nav-cta { padding: 8px 18px; font-size: 0.8rem; }
+}
+
+/* ── Hero ── */
+.hero {
+  position: relative; overflow: hidden;
+  background: var(--primary);
+  min-height: 480px;
+}
+.hero-photo-wrap {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 55%; z-index: 0;
+}
+.hero-photo {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+}
+.hero-photo-wrap::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg,
+    var(--primary) 0%,
+    rgba(25,113,194,0.7) 25%,
+    rgba(25,113,194,0.0) 55%);
+}
+.hero-inner {
+  position: relative; z-index: 1;
+  max-width: 1100px; margin: 0 auto;
+  padding: 130px 40px 70px;
+}
+.hero-text { color: var(--white); max-width: 500px; }
+.hero-text h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; line-height: 1.35;
+  margin-bottom: 16px; word-break: keep-all; overflow-wrap: anywhere;
+  letter-spacing: -0.01em;
+}
+.hero-text p {
+  font-size: 1.05rem; line-height: 1.8; color: rgba(255,255,255,0.85);
+  margin-bottom: 32px;
+}
+.hero-badges {
+  display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 18px; border-radius: 50px;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--white); font-size: 0.85rem; font-weight: 500;
+  backdrop-filter: blur(4px);
+}
+.hero-badge .material-icons { font-size: 1.1rem; color: rgba(255,255,255,0.9); }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 18px 40px; border-radius: 50px;
+  background: var(--accent); color: #fff;
+  font-size: 1.05rem; font-weight: 700; text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: var(--shadow-accent);
+  border: none; cursor: pointer;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px var(--accent-glow);
+}
+.btn-primary:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.btn-primary .material-icons { font-size: 1.2rem; transition: transform 0.2s; }
+.btn-primary:hover .material-icons { transform: translateX(4px); }
+
+@media (max-width: 768px) {
+  .hero { min-height: auto; }
+  .hero-photo-wrap {
+    position: relative; width: 100%; height: 260px;
+  }
+  .hero-photo-wrap::after {
+    background: linear-gradient(to bottom,
+      var(--primary) 0%,
+      rgba(25,113,194,0.3) 40%,
+      transparent 100%);
+  }
+  .hero-inner { padding: 100px 20px 28px; }
+  .hero-text { max-width: 100%; text-align: center; }
+  .hero-text h1 { font-size: 1.5rem; }
+  .hero-text p { font-size: 0.9rem; }
+  .hero-badges { justify-content: center; gap: 8px; }
+  .hero-badge { font-size: 0.75rem; padding: 6px 12px; }
+  .btn-primary { width: 100%; justify-content: center; padding: 16px 32px; }
+}
+
+/* ── Sections Common ── */
+section { padding: 88px 0; }
+.section-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.section-eyebrow {
+  font-size: 0.8rem; font-weight: 700; color: var(--primary);
+  text-transform: uppercase; letter-spacing: 3px; margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.35;
+  margin-bottom: 16px; word-break: keep-all; overflow-wrap: anywhere;
+}
+.section-title .accent { color: var(--primary); }
+.section-lead {
+  font-size: 0.95rem; color: var(--text-muted); margin-bottom: 48px;
+  max-width: 580px; line-height: 1.8;
+}
+.text-center { text-align: center; }
+.text-center .section-lead { margin-left: auto; margin-right: auto; }
+
+@media (max-width: 768px) {
+  section { padding: 56px 0; }
+  .section-lead { margin-bottom: 32px; }
+}
+
+/* ── Wave Divider ── */
+.wave { line-height: 0; }
+.wave svg { display: block; width: 100%; height: 80px; }
+@media (max-width: 768px) { .wave svg { height: 40px; } }
+
+/* ── Problem Section ── */
+.problem { background: var(--white); }
+.problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.problem-card {
+  padding: 36px 28px; border-radius: var(--radius);
+  background: var(--bg);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.problem-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.problem-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #FFF0E0;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+}
+.problem-icon .material-icons { font-size: 1.6rem; color: var(--accent); }
+.problem-card h3 {
+  font-size: 1.05rem; font-weight: 700; margin-bottom: 12px;
+  word-break: keep-all;
+}
+.problem-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.75; }
+
+@media (max-width: 768px) { .problem-grid { grid-template-columns: 1fr; } }
+
+/* ── Solution Section ── */
+.solution {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: var(--white);
+  position: relative; overflow: hidden;
+}
+.solution::before {
+  content: ''; position: absolute;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  top: -200px; right: -100px;
+}
+.solution .section-eyebrow { color: rgba(255,255,255,0.6); }
+.solution .section-title { color: var(--white); }
+.solution .section-title .accent { color: #FFD54F; }
+.solution-content {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+}
+.solution-text p {
+  font-size: 1rem; color: rgba(255,255,255,0.8); margin-bottom: 28px; line-height: 1.8;
+}
+.solution-points { list-style: none; }
+.solution-points li {
+  display: flex; align-items: flex-start; gap: 14px;
+  margin-bottom: 20px; font-size: 1rem; color: rgba(255,255,255,0.9);
+}
+.solution-points .material-icons {
+  color: #FFD54F; font-size: 1.3rem; flex-shrink: 0; margin-top: 3px;
+}
+/* Solution右カラム：数字で訴求 */
+.solution-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+}
+.solution-stat {
+  padding: 28px 20px; border-radius: var(--radius);
+  background: rgba(255,255,255,0.10);
+  backdrop-filter: blur(8px);
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.solution-stat-num {
+  font-size: 2.2rem; font-weight: 900; color: var(--white);
+  line-height: 1.1; margin-bottom: 4px;
+}
+.solution-stat-num span { font-size: 1rem; font-weight: 500; }
+.solution-stat-label {
+  font-size: 0.8rem; color: rgba(255,255,255,0.6); font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .solution-content { grid-template-columns: 1fr; gap: 36px; }
+  .solution-stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .solution-stat { padding: 20px 12px; }
+  .solution-stat-num { font-size: 1.8rem; }
+}
+
+/* ── Features Section ── */
+.features { background: var(--bg); }
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.feature-card {
+  padding: 40px 28px; border-radius: var(--radius);
+  background: var(--white);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: var(--shadow);
+}
+.feature-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.feature-icon {
+  width: 64px; height: 64px; border-radius: 16px;
+  background: var(--primary-light);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+}
+.feature-icon .material-icons { font-size: 1.8rem; color: var(--primary); }
+.feature-card h3 {
+  font-size: 1.05rem; font-weight: 700; margin-bottom: 12px;
+  word-break: keep-all; line-height: 1.5;
+}
+.feature-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.75; }
+
+@media (max-width: 768px) { .features-grid { grid-template-columns: 1fr; } }
+
+/* ── How It Works Section ── */
+.how-it-works { background: var(--white); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; position: relative; }
+.steps::before {
+  content: ''; position: absolute; top: 36px; left: 16%; right: 16%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-light), var(--primary), var(--primary-light));
+}
+.step { text-align: center; position: relative; z-index: 1; }
+.step-num {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--primary); color: var(--white);
+  font-size: 1.4rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 6px 20px rgba(25, 113, 194, 0.3);
+}
+.step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; word-break: keep-all; }
+.step p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.75; }
+
+@media (max-width: 768px) {
+  .steps { grid-template-columns: 1fr; gap: 40px; }
+  .steps::before { display: none; }
+}
+
+/* ── Testimonials Section ── */
+.testimonials { background: var(--bg); }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.testimonial-card {
+  padding: 32px 24px; border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.testimonial-card::before {
+  content: '\201C'; position: absolute; top: 12px; left: 24px;
+  font-size: 3.5rem; color: var(--primary-light); font-family: Georgia, serif; line-height: 1;
+}
+.testimonial-text {
+  font-size: 0.9rem; line-height: 1.8; margin-bottom: 20px; padding-top: 28px;
+}
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.testimonial-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--primary-light);
+  display: flex; align-items: center; justify-content: center;
+}
+.testimonial-avatar .material-icons { font-size: 1.4rem; color: var(--primary); }
+.testimonial-name { font-size: 0.85rem; font-weight: 700; }
+.testimonial-role { font-size: 0.75rem; color: var(--text-muted); }
+.testimonial-stars { color: var(--accent); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 4px; }
+
+@media (max-width: 768px) { .testimonials-grid { grid-template-columns: 1fr; } }
+
+/* ── FAQ Section ── */
+.faq { background: var(--white); }
+.faq-list { max-width: 720px; margin: 0 auto; }
+.faq-item {
+  margin-bottom: 12px; border-radius: var(--radius-sm);
+  background: var(--bg);
+  overflow: hidden;
+  transition: box-shadow 0.3s;
+}
+.faq-item:hover { box-shadow: var(--shadow); }
+.faq-question {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px; cursor: pointer;
+  font-size: 0.95rem; font-weight: 600;
+  background: none; border: none; width: 100%; text-align: left;
+  color: var(--text); font-family: inherit;
+  transition: background 0.2s;
+  gap: 16px;
+}
+.faq-question:hover { background: rgba(0,0,0,0.02); }
+.faq-question:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.faq-question .material-icons {
+  color: var(--primary); font-size: 1.4rem;
+  transition: transform 0.3s; flex-shrink: 0;
+}
+.faq-item.active .faq-question .material-icons { transform: rotate(180deg); }
+.faq-answer {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.faq-answer-inner {
+  padding: 0 24px 20px;
+  font-size: 0.9rem; color: var(--text-muted); line-height: 1.8;
+}
+
+/* ── CTA Section ── */
+.cta-section {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  text-align: center; color: var(--white);
+  padding: 88px 0;
+  position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: ''; position: absolute;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  bottom: -200px; left: -100px;
+}
+.cta-section h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700;
+  margin-bottom: 16px; word-break: keep-all; overflow-wrap: anywhere;
+}
+.cta-section p {
+  font-size: 1rem; color: rgba(255,255,255,0.75);
+  margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto;
+  line-height: 1.8;
+}
+.cta-note {
+  font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 20px;
+  letter-spacing: 0.5px;
+}
+.cta-section .btn-primary {
+  font-size: 1.1rem; padding: 20px 48px;
+  box-shadow: 0 6px 32px var(--accent-glow);
+}
+
+/* ── Footer ── */
+footer {
+  background: #0A1628; color: rgba(255,255,255,0.4);
+  padding: 32px 0; text-align: center; font-size: 0.8rem;
+}
+
+/* ── Fade-in Animation ── */
+.fi {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fi.visible { opacity: 1; transform: translateY(0); }
+.fi.delay-1 { transition-delay: 0.12s; }
+.fi.delay-2 { transition-delay: 0.24s; }
+.fi.delay-3 { transition-delay: 0.36s; }
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress Bar -->
+<div class="scroll-indicator" id="scrollBar"></div>
+
+<!-- Navigation -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Bill's<span>English</span></a>
+  <ul class="nav-links">
+    <li><a href="#features">特徴</a></li>
+    <li><a href="#how-it-works">利用の流れ</a></li>
+    <li><a href="#faq">よくある質問</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">
+    <span class="material-icons" style="font-size:1rem;">chat</span>
+    LINE登録
+  </a>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-photo-wrap">
+    <img src="pictures/bill.jpg" alt="ビル - YouTube登録者24万人の英語講師" class="hero-photo">
+  </div>
+  <div class="hero-inner">
+    <div class="hero-text fi">
+      <h1>お子さまの<br>『はじめての英語』、<br>誰に任せますか？</h1>
+      <p>YouTubeでおなじみのビルが、<br>お子さまの英語の先生に。</p>
+      <a href="#cta" class="btn-primary">
+        <span>LINEで無料相談する</span>
+        <span class="material-icons">arrow_forward</span>
+      </a>
+      <div class="hero-badges">
+        <div class="hero-badge">
+          <span class="material-icons">play_circle</span>
+          <span>YouTube登録者 24万人</span>
+        </div>
+        <div class="hero-badge">
+          <span class="material-icons">videocam</span>
+          <span>オンライン</span>
+        </div>
+        <div class="hero-badge">
+          <span class="material-icons">event_note</span>
+          <span>月額定額制</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave: Hero → Problem -->
+<div class="wave" style="background: var(--primary);">
+  <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,30 1440,35 L1440,80 L0,80 Z" fill="#FFFFFF"/>
+  </svg>
+</div>
+
+<!-- ===================== PROBLEM ===================== -->
+<section class="problem" id="problem">
+  <div class="section-inner text-center">
+    <p class="section-eyebrow fi">Problem</p>
+    <h2 class="section-title fi">こんなお悩み、<span class="accent">ありませんか？</span></h2>
+    <p class="section-lead fi">お子さまの英語教育、こんな壁にぶつかっていませんか？</p>
+    <div class="problem-grid">
+      <div class="problem-card fi delay-1">
+        <div class="problem-icon"><span class="material-icons">directions_car</span></div>
+        <h3>英会話教室は送迎が大変</h3>
+        <p>教室への送り迎えに毎回時間を取られ、親も子も負担が大きい。忙しい日は通えないことも。</p>
+      </div>
+      <div class="problem-card fi delay-2">
+        <div class="problem-icon"><span class="material-icons">person_off</span></div>
+        <h3>知らない先生だと緊張する</h3>
+        <p>オンライン英会話は便利だけど、初対面の外国人講師だとお子さまが固まってしまう。</p>
+      </div>
+      <div class="problem-card fi delay-3">
+        <div class="problem-icon"><span class="material-icons">ondemand_video</span></div>
+        <h3>動画を見るだけでは話せない</h3>
+        <p>英語のYouTube動画を見せているけど、「聞く力」は育っても「話す力」がなかなか伸びない。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOLUTION ===================== -->
+<section class="solution" id="solution">
+  <div class="section-inner">
+    <div class="solution-content">
+      <div class="fi">
+        <p class="section-eyebrow">Solution</p>
+        <h2 class="section-title">YouTubeでお馴染みのビルが、<br><span class="accent">お子さまの先生になる。</span></h2>
+        <p>画面の向こうで「見ていた人」が、画面の中で「話してくれる人」に変わる。それだけでお子さまの英語への気持ちは大きく変わります。</p>
+        <ul class="solution-points">
+          <li><span class="material-icons">check_circle</span>知っている人だから、初回から笑顔で話せる</li>
+          <li><span class="material-icons">check_circle</span>自宅からオンラインで参加できるから、送迎の心配なし</li>
+          <li><span class="material-icons">check_circle</span>「見る英語」から「話す英語」へステップアップ</li>
+        </ul>
+      </div>
+      <div class="solution-stats fi delay-2">
+        <div class="solution-stat">
+          <div class="solution-stat-num">24<span>万人</span></div>
+          <div class="solution-stat-label">YouTube登録者数</div>
+        </div>
+        <div class="solution-stat">
+          <div class="solution-stat-num">100<span>%</span></div>
+          <div class="solution-stat-label">オンライン完結</div>
+        </div>
+        <div class="solution-stat">
+          <div class="solution-stat-num">0<span>円</span></div>
+          <div class="solution-stat-label">体験レッスン</div>
+        </div>
+        <div class="solution-stat">
+          <div class="solution-stat-num">OK</div>
+          <div class="solution-stat-label">初心者歓迎</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURES ===================== -->
+<section class="features" id="features">
+  <div class="section-inner text-center">
+    <p class="section-eyebrow fi">Features</p>
+    <h2 class="section-title fi">選ばれる<span class="accent">3つの理由</span></h2>
+    <p class="section-lead fi">ほかの英会話サービスとは、ここが違います。</p>
+    <div class="features-grid">
+      <div class="feature-card fi delay-1">
+        <div class="feature-icon"><span class="material-icons">star</span></div>
+        <h3>ネイティブスピーカーのビルが直接レッスン</h3>
+        <p>動画で見ていたビルと直接会話できる特別感。お子さまの「英語って楽しい」を引き出します。</p>
+      </div>
+      <div class="feature-card fi delay-2">
+        <div class="feature-icon"><span class="material-icons">laptop_mac</span></div>
+        <h3>オンライン完結で送迎不要</h3>
+        <p>スマホ・PC・タブレットがあれば自宅から参加可能。天候や予定に左右されず続けられます。</p>
+      </div>
+      <div class="feature-card fi delay-3">
+        <div class="feature-icon"><span class="material-icons">payments</span></div>
+        <h3>月額定額制で家計に安心</h3>
+        <p>追加費用なしのサブスクリプション。予算を気にせず、お子さまの英語学習を続けられます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section class="how-it-works" id="how-it-works">
+  <div class="section-inner text-center">
+    <p class="section-eyebrow fi">How It Works</p>
+    <h2 class="section-title fi">はじめ方は<span class="accent">かんたん3ステップ</span></h2>
+    <p class="section-lead fi">LINE登録から最短で体験レッスンに参加できます。</p>
+    <div class="steps">
+      <div class="step fi delay-1">
+        <div class="step-num">1</div>
+        <h3>LINE友だち追加</h3>
+        <p>まずは公式LINEに友だち追加。無料で相談・質問ができます。</p>
+      </div>
+      <div class="step fi delay-2">
+        <div class="step-num">2</div>
+        <h3>体験レッスンに参加</h3>
+        <p>お子さまと一緒にビルのレッスンを体験。雰囲気を確かめてください。</p>
+      </div>
+      <div class="step fi delay-3">
+        <div class="step-num">3</div>
+        <h3>サブスクプランでスタート</h3>
+        <p>気に入ったら月額プランに申し込み。いつでも解約できます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="testimonials" id="testimonials">
+  <div class="section-inner text-center">
+    <p class="section-eyebrow fi">Voice</p>
+    <h2 class="section-title fi">ご利用者の<span class="accent">声</span></h2>
+    <p class="section-lead fi">実際にレッスンを受けたご家族から届いた感想です。</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fi delay-1">
+        <div class="testimonial-stars">
+          <span class="material-icons" style="font-size:1rem;">star</span>
+          <span class="material-icons" style="font-size:1rem;">star</span>
+          <span class="material-icons" style="font-size:1rem;">star</span>
+          <span class="material-icons" style="font-size:1rem;">star</span>
+          <span class="material-icons" style="font-size:1rem;">star</span>
+        </div>
+        <p class="testimonial-text">YouTubeでビルの動画を見ていた息子が「ビルだ！」と大興奮。初回から緊張ゼロで英語を話していて驚きました。</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><span class="material-icons">person</span></div>
+          <div>
+            <div class="testimonial-name">T.K. 様</div>
+            <div class="testimonial-role">小学3年生のお子さまのお母さま</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fi delay-2">
+        <div class="testimonial-stars">
+          <span class="material-icons" style="font-size:1rem;">star</span>
+          <span class="material-icons" style="font-size:1rem;">star</span>
+          <span class="material-icons" style="font-size:1rem;">star</span>
+          <span class="material-icons" style="font-size:1rem;">star</span>
+          <span class="material-icons" style="font-size:1rem;">star</span>
+        </div>
+        <p class="testimonial-text">送迎の負担がないのが本当に助かります。子どもも自分の部屋からリラックスして参加できています。</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><span class="material-icons">person</span></div>
+          <div>
+            <div class="testimonial-name">M.S. 様</div>
+            <div class="testimonial-role">小学1年生のお子さまのお父さま</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fi delay-3">
+        <div class="testimonial-stars">
+          <span class="material-icons" style="font-size:1rem;">star</span>
+          <span class="material-icons" style="font-size:1rem;">star</span>
+          <span class="material-icons" style="font-size:1rem;">star</span>
+          <span class="material-icons" style="font-size:1rem;">star</span>
+          <span class="material-icons" style="font-size:1rem;">star</span>
+        </div>
+        <p class="testimonial-text">他の英会話では黙ってしまう娘が、ビルのレッスンでは自分から「Hello!」と話しかけています。定額制なのも嬉しいポイントです。</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><span class="material-icons">person</span></div>
+          <div>
+            <div class="testimonial-name">A.Y. 様</div>
+            <div class="testimonial-role">5歳のお子さまのお母さま</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="faq" id="faq">
+  <div class="section-inner text-center">
+    <p class="section-eyebrow fi">FAQ</p>
+    <h2 class="section-title fi">よくある<span class="accent">質問</span></h2>
+    <p class="section-lead fi">ご不明な点はLINEからお気軽にお問い合わせください。</p>
+    <div class="faq-list">
+      <div class="faq-item fi delay-1">
+        <button class="faq-question">
+          <span>対象年齢は何歳からですか？</span>
+          <span class="material-icons">expand_more</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">詳細は現在準備中です。LINEにてお気軽にお問い合わせください。</div></div>
+      </div>
+      <div class="faq-item fi delay-1">
+        <button class="faq-question">
+          <span>英語がまったくの初心者でも大丈夫ですか？</span>
+          <span class="material-icons">expand_more</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">はい、大丈夫です。ビルは日本語も話せるので、英語が初めてのお子さまでも安心してレッスンに参加できます。</div></div>
+      </div>
+      <div class="faq-item fi delay-2">
+        <button class="faq-question">
+          <span>レッスンの頻度や時間はどのくらいですか？</span>
+          <span class="material-icons">expand_more</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">詳細は現在準備中です。LINEにてお気軽にお問い合わせください。</div></div>
+      </div>
+      <div class="faq-item fi delay-2">
+        <button class="faq-question">
+          <span>親子で一緒に参加できますか？</span>
+          <span class="material-icons">expand_more</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">はい、親子での参加も大歓迎です。お子さまと一緒に楽しみながら英語に触れてみてください。</div></div>
+      </div>
+      <div class="faq-item fi delay-3">
+        <button class="faq-question">
+          <span>解約はいつでもできますか？</span>
+          <span class="material-icons">expand_more</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">はい、いつでも解約可能です。契約期間の縛りはありません。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave: FAQ → CTA -->
+<div class="wave" style="background: var(--white);">
+  <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,30 1440,35 L1440,80 L0,80 Z" fill="#145DA0"/>
+  </svg>
+</div>
+
+<!-- ===================== CTA ===================== -->
+<section class="cta-section" id="cta">
+  <div class="section-inner">
+    <h2 class="fi">お子さまの英語、<br>まずは気軽に相談してみませんか？</h2>
+    <p class="fi delay-1">LINE登録は無料です。レッスンの詳細やご質問など、お気軽にメッセージください。</p>
+    <a href="#" class="btn-primary fi delay-2">
+      <span class="material-icons">chat</span>
+      LINEで無料相談する
+    </a>
+    <p class="cta-note fi delay-3">無料相談 / いつでも解約OK / 勧誘なし</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="section-inner">
+    <p>&copy; 2026 Bill's English. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ===================== JavaScript ===================== -->
+<script>
+// Scroll Progress Bar
+const scrollBar = document.getElementById('scrollBar');
+window.addEventListener('scroll', () => {
+  const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  scrollBar.style.width = scrolled + '%';
+}, { passive: true });
+
+// Navigation Scroll Effect
+const mainNav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  mainNav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// Fade-in Animation (Intersection Observer)
+document.addEventListener('DOMContentLoaded', () => {
+  const items = Array.from(document.querySelectorAll('.fi'));
+  const show = el => el.classList.add('visible');
+  if (!('IntersectionObserver' in window)) { items.forEach(show); return; }
+  const io = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { show(entry.target); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.06 });
+  items.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) show(el);
+    else io.observe(el);
+  });
+});
+
+// FAQ Accordion - JS-driven height for no content clipping
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const answer = item.querySelector('.faq-answer');
+    const wasActive = item.classList.contains('active');
+
+    // Close all
+    document.querySelectorAll('.faq-item.active').forEach(i => {
+      i.classList.remove('active');
+      i.querySelector('.faq-answer').style.maxHeight = null;
+    });
+
+    // Open clicked (if wasn't already open)
+    if (!wasActive) {
+      item.classList.add('active');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  });
+});
+
+// Smooth Scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(anchor.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
